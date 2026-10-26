@@ -1,0 +1,62 @@
+hlw everyone
+we are Devlopment team of systemaops 
+my name is neha sharma and i am currently working as 
+Gen-AI engineer at systemaops 
+our team is working on two projects 
+Company brain and Rfq project 
+where shirsendhu will be presenting for company brain and 
+i for rfq project 
+so for rfq
+
+1.  Problem Statement
+
+Companies receive RFQ which is Request for Quotation documents from clients which contain
+ project requirements, technical details, deadlines, deliverables, and budget expectations.
+
+Manually understanding these documents and checking whether the company can complete
+ the project takes a lot of time and can also cause mistakes.  so Sometimes important requirements
+ can be missed, employee skills may not match the project needs, 
+and budget or delivery risks may not be identified properly.
+
+Our main objective is to make RFQ analysis easier and help companies so that they take better decisions
+ before accepting any project.
+
+2. Our Solution — RFQ-PVMS
+
+it is an AI-powered platform which helps companies analyze RFQ 
+documents and understand project requirements in a better way. 
+It processes the information given by the client, checks available employee skills and resources,
+ and helps the company understand whether the project is suitable to take or not.
+
+
+3.Key features
+
+
+RFQ Document Upload: Users can upload RFQ documents for analysis.
+
+Requirement Extraction: The system extracts important details like project requirements, 
+technical specifications, deadlines, and deliverables.
+
+Employee Skill Matching: It compares the required skills with available employee skills to
+ identify suitable team members.
+
+Risk and Budget Analysis: It helps identify possible project risks, resource gaps, and budget-related issues.
+
+Project Viability Decision: Based on the analysis, the system suggests whether the company should accept
+ the project (GO), accept it with some risks (GO WITH CAUTION), or reject it (NO-GO).
+
+
+4.technology stack
+
+## Technology Stack
+
+- Frontend: Streamlit – for the user interface.
+- Programming Language: Python – for backend logic and AI processing.
+- LLM: Qwen 2.5:3B using Ollama – for local AI-based RFQ analysis.
+- AI Workflow: LangGraph – for managing the RFQ processing workflow.
+- Database: PostgreSQL – for storing employee details and RFQ records.
+- Vector Search: pgvector – for semantic search and similarity-based matching.
+- Document Processing:PyMuPDF, pdfplumber, python-docx – for extracting content from PDF and Word documents.
+- Visualization: Mermaid and Graphviz – for generating workflow and process diagrams.
+- Containerization: Docker and Docker Compose – for running and managing application services.
+- Testing: pytest – for testing application functionality and reliability.

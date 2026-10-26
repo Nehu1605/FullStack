@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html{
+            margin:0;
+            padding:0;
+        }
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial,sans-serif;
+
+        }
+        .navbar{
+            margin-top:0;
+            background-color: aquamarine;
+            border:2px;
+            display:flex;
+            border-radius:2px;
+            height:50px;
+            width:100%;
+            gap:180px;
+        }
+        h2{
+            color:red;
+            font-weight: bold;
+            justify-content: center;
+            margin:0;
+            padding:8px;
+
+        }
+        .elemts{
+            display:flex;
+            gap:5px;
+            width:20px;
+            height:20px;
+            border-radius:5px;
+            margin:8px;
+            padding:5px;
+        }
+        .not{
+            background-color:yellow;
+            width:24px;
+            height:16px;
+            margin:4px;
+
+        }
+        .pro{
+            background-color:rgb(220, 72, 23);
+            width:24px;
+            height:16px;
+            margin:4px;
+            
+        }
+        .msg{
+            background-color:rgb(80, 80, 56);
+            width:24px;
+            height:16px;
+            margin:4px;
+            
+        }
+        .search{
+            background-color: beige;
+            color:rgb(83, 78, 78);
+            height:24px;
+            width:60%;
+            padding:6px;
+            margin:5px;
+            border-radius:5px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns:  repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-areas:
+                "card1 card2 card3 card4 card5"
+                "card1 card2 card3 card4 card5"
+                "card1 card5 card3 card2 card4"
+                "card3 card5 card1 card2 card4";
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            height: 300px;
+
+            display: flex;
+            flex-direction: column;
+
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .penname {
+            background-color: white;
+            padding: 10px;
+            color:grey;
+            box-shadow:1cap;
+        }
+        .card1{
+            background-color:pink;
+            grid-template-rows:200px;
+            grid-row: span 20;
+        }
+        .card2{
+            background-color:blueviolet;
+            grid-template-rows:100px;
+            grid-row: span 40;
+        }
+        .card3{
+            background-color:orange;
+            grid-template-rows:250px;
+            grid-row: span 20;
+        }
+        .card4{
+            background-color:green;
+            grid-template-rows:200px;
+            grid-row: span 50;
+        }
+        .card5{
+            background-color:rgb(175, 22, 47);
+            grid-template-rows:150px;
+            grid-row: span 30;
+        }
+        .card6{
+            background-color:rgb(245, 245, 30);
+            grid-template-rows:250px;
+            grid-row: span 40;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <h2>TilePress</h2>
+        <div class="search">Search</div>
+        <div class="elemts">
+            <button class="not"></button>
+            <button class="msg"></button>
+            <button class="pro"></button>
+        </div>
+    </nav>
+    <div class="cards">
+
+        <div class="card card1">
+            <div class="card-content"></div>
+            <div class="penname">@wertyuiop</div>
+        </div>
+
+        <div class="card card2">
+            <div class="card-content"></div>
+            <div class="penname">@wertyuiop</div>
+        </div>
+
+        <div class="card card3">
+            <div class="card-content"></div>
+            <div class="penname">@wertyuiop</div>
+        </div>
+
+        <div class="card card4">
+            <div class="card-content"></div>
+            <div class="penname">@wertyuiop</div>
+        </div>
+
+        <div class="card card5">
+            <div class="card-content"></div>
+            <div class="penname">@wertyuiop</div>
+        </div>
+
+        <div class="card card6">
+            <div class="card-content"></div>
+            <div class="penname">@wertyuiop</div>
+        </div>
+
+    </div>
+</body>
+</html>
