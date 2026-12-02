@@ -1,0 +1,338 @@
+:root {
+    --bg-page: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-muted: #64748B;
+    --border-color: #CBD5E1;
+    --accent: #2563EB;
+
+    --on-accent: #FFFFFF;
+    --shadow: rgba(15, 23, 42, 0.08);
+    --high-color: #EF4444;
+    --high-bg: #FEE2E2;
+    --high-text: #B91C1C;
+
+    --medium-color: #F59E0B;
+    --medium-bg: #FEF3C7;
+    --medium-text: #B45309;
+
+    --low-color: #10B981;
+    --low-bg: #D1FAE5;
+    --low-text: #047857;
+}
+
+
+body.dark-theme {
+    --bg-page: #0B1120;
+    --bg-surface: #1E293B;
+    --bg-subtle: #0F172A;
+    --text-primary: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-color: #334155;
+    --accent: #3B82F6;
+    --shadow: rgba(0, 0, 0, 0.25);
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Google Sans',
+                system-ui, -apple-system, sans-serif;
+
+    font-size: 1rem;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    padding: 0 16px;
+}
+
+body,
+.app-container,
+input,
+select,
+button,
+.task-item {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                opacity 0.2s ease;
+}
+
+
+.app-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 24px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+/* 5. Flexbox Layout */
+
+.app-header,
+.task-form,
+.task-item,
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.app-header {
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+/* 7. Buttons */
+
+button {
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+.task-form {
+    margin-bottom: 20px;
+}
+
+input,
+select {
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.4;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    min-width: 0;
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+#task-input {
+    flex: 1;
+    width: 100%;
+}
+
+.task-form button {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+    white-space: nowrap;
+}
+
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    border-radius: 20px;
+}
+
+.filter-btn.active {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+}
+
+
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    padding: 14px;
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.task-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+
+
+.task-item.completed {
+    opacity: 0.6;
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+
+.priority-high {
+    border-left: 4px solid var(--high-color);
+}
+
+.priority-medium {
+    border-left: 4px solid var(--medium-color);
+}
+
+.priority-low {
+    border-left: 4px solid var(--low-color);
+}
+
+
+
+.priority-badge {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 5px 8px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.priority-high .priority-badge {
+    background-color: var(--high-bg);
+    color: var(--high-text);
+}
+
+.priority-medium .priority-badge {
+    background-color: var(--medium-bg);
+    color: var(--medium-text);
+}
+
+.priority-low .priority-badge {
+    background-color: var(--low-bg);
+    color: var(--low-text);
+}
+
+
+
+.delete-btn {
+    border: none;
+    background-color: transparent;
+    color: var(--text-muted);
+    padding: 4px;
+}
+
+.delete-btn:hover {
+    color: var(--high-color);
+}
+
+
+
+.app-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+    margin-top: 24px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+}
+
+#clear-completed {
+    border: none;
+    background-color: transparent;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 4px;
+}
+
+
+.edit-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+}
+
+
+@media (max-width: 500px) {
+
+    .app-container {
+        margin: 20px auto;
+        padding: 16px;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+
+    .task-form input,
+    .task-form select,
+    .task-form button {
+        width: 100%;
+    }
+
+    .task-item {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .app-header,
+    .app-footer {
+        flex-wrap: wrap;
+    }
+}
